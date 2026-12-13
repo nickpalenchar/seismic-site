@@ -2,8 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import { githubUrl } from "../../components/site/links";
 
-// Building from source is the only way to run Seismic for now; the steps match the repository's
+// The desktop app is downloaded from the GitHub releases, and is in beta. The from-source steps match the repository's
 // scripts (`bun start` serves a normal checkout on port 4417, with its home in ~/.seismic).
+const releasesUrl = `${githubUrl}/releases`;
 const steps = [
   {
     title: "Clone the repository",
@@ -22,7 +23,16 @@ const steps = [
 <Base title="Install · Seismic">
   <main>
     <article class="page install">
-      <h1>Install</h1>
+      <h1>Install <span class="beta-status">In beta</span></h1>
+
+      <section class="install-section" aria-labelledby="download">
+        <h2 id="download">Download the desktop app</h2>
+        <p>
+          The desktop app for macOS and Linux is downloaded from the GitHub releases. Seismic is in beta: expect rough
+          edges while it is tried out.
+        </p>
+        <p><a class="download-button" href={releasesUrl}>Open the GitHub releases</a></p>
+      </section>
 
       <section class="install-section" aria-labelledby="from-source">
         <h2 id="from-source">Build from source</h2>
@@ -46,13 +56,33 @@ const steps = [
         </p>
       </section>
 
-      <aside class="install-callout" role="note">Official release channels coming soon.</aside>
+      <aside class="install-callout" role="note">Seismic is in beta. Windows is not supported yet.</aside>
     </article>
   </main>
 </Base>
 
 <style>
   .install h2 { margin-top: 40px; font-size: clamp(24px, 2.8vw, 30px); }
+  .beta-status {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 12%, transparent);
+  }
+  .install-section a.download-button {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background: var(--blue);
+  }
   .install-section p { margin: 14px 0 0; }
   .install-section a { color: var(--blue); text-underline-offset: 3px; }
   .install-steps { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: step; }
